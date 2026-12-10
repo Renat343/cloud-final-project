@@ -49,3 +49,11 @@ Workflow запускается на push, в pull request и вручную ч�
 - `k8s/` содержит Deployment с двумя репликами и readiness probe по `/health`. Service типа ClusterIP направляет запросы с порта 80 на порт 8000.
 - `infra/` демонстрирует Terraform на ресурсе `local_file` с входной переменной, выходным значением и lock-файлом. Pipeline выполняет проверку конфигурации без `terraform apply`.
 - Кластер kind существует в рамках GitHub-hosted runner. Для HTTP-проверки используется временный port-forward. Проекту не нужны облачный аккаунт, внешний реестр и секреты.
+
+## Результаты и отчёт
+
+В [успешном запуске версии 1.0](https://github.com/Renat343/cloud-final-project/actions/runs/48521541198) прошли три теста Flask и проверка Terraform. Kubernetes запустил две реплики, а запрос `/health` через Service вернул HTTP 200 и `{"status":"ok"}`.
+
+В [контрольном запуске](https://github.com/Renat343/cloud-final-project/actions/runs/48521053425) ожидание HTTP 201 привело к падению `unit-tests` и пропуску `k8s-smoke`. После возврата HTTP 200 [все три задания прошли](https://github.com/Renat343/cloud-final-project/actions/runs/48521200344).
+
+[Технический отчёт в PDF](docs/Lab-15-Cloud-CI-CD.pdf) · [История коммитов](https://github.com/Renat343/cloud-final-project/commits/main)
